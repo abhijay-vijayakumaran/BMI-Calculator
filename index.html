@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Tailwind -->
+    <link href="/src/style.css" rel="stylesheet">
+
+    <!-- Flowbite -->
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+
+</head>
+
+<body class="h-screen flex items-center justify-center">
+    
+    <img src="./Images/background.jpg" class="relative h-full w-full object-cover" alt="background-image">
+    
+    <section style="margin:30px;background-color: rgba(255, 255, 255, 0.85);" class="absolute rounded-xl border border-2 shadow-xl w-[75%] max-w-5xl p-6 my-3 sm:p-10 min-h-[520px]">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 py-5 items-center">
+
+            <!-- Left Side-->
+            <div class="flex flex-col bg-blue-300 border-1 border-black p-3 rounded-xl items-center justify-center mx-auto scale-110 sm:scale-125 md:scale-150">
+
+                <img src="./Images/Scale.jpg" class="rounded-xl lg:w-96">
+
+                <img id="arrow" src="./Images/Arrow.png" class="bottom-0 w-16 transition-all duration-500">
+            </div>
+
+            <!-- Right Side-->
+            <div>
+                <h2 class="text-3xl text-blue-600 sm:text-3xl font-bold text-center text-gray-700 mb-6">
+                    BMI Calculator
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <!-- Age -->
+                    <div>
+                        <label class="text-gray-600 text-sm">Age</label>
+                        <input id="ageval" type="number" placeholder="Enter Age"
+                            class="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
+                    </div>
+
+                    <!-- Gender -->
+                    <div>
+                        <label class="text-gray-600 text-sm">Gender</label>
+                        <div class="flex gap-4 mt-2">
+                            <label class="flex items-center gap-2 text-sm">
+                                <input type="radio" name="gender" class="focus:ring-blue-400 "> Male
+                            </label>
+                            <label class="flex items-center gap-2 text-sm">
+                                <input type="radio" name="gender" class="focus:ring-blue-400 "> Female
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Height -->
+                    <div>
+                        <label class="text-gray-600 text-sm">Height (cm)</label>
+                        <input id="heightval" type="number" placeholder="Enter Height"
+                            class="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
+                    </div>
+
+                    <!-- Weight -->
+                    <div>
+                        <label class="text-gray-600 text-sm">Weight (kg)</label>
+                        <input id="weightval" type="number" placeholder="Enter Weight"
+                            class="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
+                    </div>
+
+                </div>
+
+                <!-- Button -->
+                <button onclick="calculateBMI()"
+                    class="w-full mt-6 bg-blue-600 cursor-pointer hover:bg-green-600 text-white py-3 rounded-lg text-lg font-medium transition">
+                    Calculate BMI
+                </button>
+
+                <!-- Result -->
+                <div id="finalResult" class="mt-6 text-center text-lg sm:text-xl font-semibold text-gray-700">
+
+                </div>
+                <div id="resultDes" class="mt-1 text-center text-md sm:text-lg font-semibold"></div>
+            </div>
+
+        </div>
+  
+    </section>
+
+</body>
+<script src="./script.js"></script>
+
+</html>
